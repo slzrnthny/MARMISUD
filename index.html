@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARMISUD — Bozza sito web</title>
+<meta name="claude:search" content="Borrador de sitio web para una empresa de trading de mármol, granito y otras piedras naturales que abastece a Sudamérica desde Carrara y otros orígenes. Página única en blanco y negro con placas de mármol, materiales, sectores, proceso de trabajo, contactos con WhatsApp y banderas, formulario de cotización y un área reservada (CMS) para editar textos, materiales y galería. Maqueta de landing page corporativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Plan: marble white + pure black, stone greys as support; one family (Archivo) used expanded+heavy for titles like the logo, normal for text. Boldness spent on the hero slabs. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f3,#000);--ink:light-dark(#000,#f3f4f3);--alt:light-dark(#e4e6e6,#141515);--stone:light-dark(#5d6266,#a7acaf);--line:light-dark(#c9cccd,#2c2f30);--inv:light-dark(#000,#f3f4f3);--invink:light-dark(#f3f4f3,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:19px;font-stretch:110%;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--inv);color:var(--invink);font-weight:700;text-decoration:none;border:0;white-space:nowrap;font:inherit;font-weight:700;cursor:pointer}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--stone);outline-offset:2px}
+.note{font-size:13px;color:var(--stone)}
+section{padding:clamp(64px,9vw,112px) 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:var(--alt);font-size:13px;text-align:center;padding:7px 16px;color:var(--stone)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.logo svg{width:38px;height:32px;fill:currentColor;flex:none}
+.logo b{display:block;font-stretch:125%;font-weight:700;font-size:20px;letter-spacing:.08em;line-height:1}
+.logo span{display:block;font-size:12px;color:var(--stone);margin-top:3px}
+nav{display:flex;gap:22px;font-size:15px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+@media(max-width:940px){nav{display:none}}
+@media(max-width:480px){.logo span{display:none}header .btn{padding:0 14px;font-size:14px}}
+</style>
+<div class="draft">Borrador para revisión · textos, imágenes y datos por confirmar con el cliente</div>
+<header><div class="w">
+  <a class="logo" href="#inicio" aria-label="MARMISUD, inicio">
+    <svg viewBox="0 0 100 84" aria-hidden="true"><path d="M0 0 30 17v67H0zM34 31l16-8 16 8v53H34zM70 17 100 0v84H70z"/></svg>
+    <div><b>MARMISUD</b><span>Mármoles y granitos del mundo</span></div>
+  </a>
+  <nav aria-label="Principal"><a href="#materiales">Materiales</a><a href="#sectores">Sectores</a><a href="#como">Cómo trabajamos</a><a href="#nosotros">Sobre nosotros</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn" href="#cotizacion">Solicitar cotización</a>
+</div></header>
+
+<style>
+.hero{position:relative;padding:0;background:#e9ebea;color:#000;overflow:hidden}
+.hero img{display:block;width:100%;height:clamp(420px,62vh,640px);object-fit:cover;object-position:70% 55%}
+.hero .txt{position:absolute;inset:0;display:flex;align-items:flex-start}
+.hero .w{width:100%;padding-top:clamp(36px,7vw,80px)}
+.hero h1{font-size:clamp(40px,6.6vw,84px);max-width:9.5em}
+.hero p{font-size:clamp(16px,1.6vw,19px);max-width:30em;margin:20px 0 28px;background:rgba(243,244,243,.82);padding:6px 10px 6px 0;box-shadow:-10px 0 0 rgba(243,244,243,.82)}
+.hero .btn{background:#000;color:#f3f4f3}
+@media(max-width:700px){.hero img{height:auto;aspect-ratio:4/3;object-position:70% 50%}.hero .txt{position:static}.hero .w{padding-block:28px 36px;background:#f3f4f3}.hero p{background:none;box-shadow:none;padding:0}}
+.facts{border-bottom:1px solid var(--line)}
+.facts .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:28px}
+.facts h3{margin-bottom:4px}.facts p{margin:0;color:var(--stone);font-size:15px}
+@media(max-width:700px){.facts .w{grid-template-columns:1fr}}
+</style>
+<section class="hero" id="inicio">
+  <img id="hImg" src="img/hero.jpg" alt="Placas de mármol blanco, negro y granito apoyadas en fila sobre un suelo claro">
+  <div class="txt"><div class="w">
+    <h1 id="hTitle">Piedra natural para Sudamérica</h1>
+    <p id="hText">Mármoles, granitos y otras piedras naturales de distintos orígenes, con abastecimiento y coordinación de exportación para los mercados sudamericanos.</p>
+    <a class="btn" href="#cotizacion">Solicitar cotización</a>
+  </div></div>
+</section>
+<div class="facts"><div class="w">
+  <div><h3>Origen claro</h3><p>Cada propuesta indica de dónde viene el material.</p></div>
+  <div><h3>Material según el proyecto</h3><p>Buscamos la piedra que pide cada cliente, no un catálogo fijo.</p></div>
+  <div><h3>Exportación coordinada</h3><p>Embalaje, documentos y envío hasta Sudamérica.</p></div>
+</div></div>
+
+<style>
+#materiales .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:40px}
+#materiales .top img{width:100%;display:block;aspect-ratio:3.25;object-fit:cover}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.kind{padding:22px 24px 6px 0}.kind+.kind{padding-left:24px;border-left:1px solid var(--line)}
+.kind p{color:var(--stone);font-size:15px}
+.ficha{margin-top:48px;background:var(--alt);padding:clamp(20px,3vw,32px)}
+.ficha h3{margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700}
+.origins{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;align-items:baseline}
+.origins b{font-stretch:112%;font-size:20px}.origins small{color:var(--stone)}
+@media(max-width:760px){#materiales .top{grid-template-columns:1fr}.kinds{grid-template-columns:1fr}.kind+.kind{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
+</style>
+<section id="materiales"><div class="w">
+  <div class="top">
+    <div><h2>Materiales</h2><p style="margin-top:18px">Trabajamos con mármoles, granitos y otras piedras naturales. Formato, acabado y disponibilidad se confirman en cada pedido.</p></div>
+    <img src="img/materiales.jpg" alt="Muestras de mármol blanco, granito gris y mármol negro">
+  </div>
+  <div class="kinds">
+    <div class="kind"><h3>Mármol</h3><p>Blancos de Carrara y otros mármoles claros y oscuros, en bloque, placa o a medida.</p></div>
+    <div class="kind"><h3>Granito</h3><p>Granitos para exterior, pavimentos y piezas de alta resistencia.</p></div>
+    <div class="kind"><h3>Otras piedras</h3><p>Otras piedras naturales según lo que necesite el proyecto.</p></div>
+  </div>
+  <div class="ficha">
+    <h3>Cómo se presenta cada material</h3>
+    <table class="stack"><thead><tr><th>Material</th><th>Origen</th><th>Color</th><th>Acabado</th><th>Medidas</th><th>Disponibilidad</th></tr></thead>
+    <tbody id="fichas"></tbody></table>
+    <p class="note" style="margin:14px 0 0">Ficha de ejemplo: los materiales y datos reales se cargarán cuando estén confirmados con los proveedores.</p>
+  </div>
+  <div class="origins"><b>Orígenes posibles</b><span>Carrara, Italia</span><span>Egipto</span><span>India</span><span>China</span><small>Según disponibilidad; no es stock confirmado.</small></div>
+</div></section>
+
+<style>
+#sectores{background:var(--inv);color:var(--invink)}
+#sectores .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:40px}
+#sectores img{width:100%;aspect-ratio:1.15;object-fit:cover;display:block;margin-bottom:18px}
+#sectores p{opacity:.78;font-size:15px}
+@media(max-width:760px){#sectores .grid{grid-template-columns:1fr}#sectores img{aspect-ratio:1.8}}
+</style>
+<section id="sectores"><div class="w">
+  <h2>Sectores</h2>
+  <div class="grid">
+    <div><img src="img/funerario.jpg" alt="Cruz y monumento de mármol blanco en un cementerio"><h3>Arte funerario</h3><p>Mármol y granito para lápidas, monumentos y capillas.</p></div>
+    <div><img src="img/arquitectura.jpg" alt="Fachada de edificio revestida en mármol blanco"><h3>Arquitectura e interiores</h3><p>Revestimientos, suelos, encimeras y piezas a medida.</p></div>
+    <div><img src="img/construccion.jpg" alt="Bloques de mármol blanco en un patio de piedra"><h3>Construcción</h3><p>Bloques, placas y formatos para obra.</p></div>
+  </div>
+</div></section>
+
+<style>
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(s);display:block;font-stretch:125%;font-weight:800;font-size:40px;line-height:1;margin-bottom:14px}
+.steps img{width:100%;aspect-ratio:2;object-fit:cover;display:block;margin-bottom:14px}
+.steps p{color:var(--stone);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section id="como"><div class="w">
+  <h2>Cómo trabajamos</h2>
+  <ol class="steps">
+    <li><img src="img/materiales.jpg" alt="" style="object-position:30% 50%"><h3>Solicitud</h3><p>Nos indicas país, material, cantidad o formato y el tipo de proyecto.</p></li>
+    <li><img src="img/abastecimiento.jpg" alt="Bloque de mármol recién extraído en la cantera"><h3>Abastecimiento</h3><p>Buscamos el material en Carrara o en otros países productores.</p></li>
+    <li><img src="img/seleccion.jpg" alt="Corte de un bloque de mármol"><h3>Selección</h3><p>Revisamos el material y confirmamos formato, acabado y condiciones.</p></li>
+    <li><img src="img/embalaje.jpg" alt="Placas de mármol embaladas en cajas de madera"><h3>Embalaje y exportación</h3><p>Coordinamos embalaje, contenedor y envío hacia Sudamérica.</p></li>
+  </ol>
+</div></section>
+
+<style>
+#nosotros{background:var(--alt)}
+#nosotros .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+#nosotros img{width:100%;display:block;aspect-ratio:1.6;object-fit:cover}
+#nosotros h2{margin-bottom:22px}
+@media(max-width:800px){#nosotros .w{grid-template-columns:1fr}}
+</style>
+<section id="nosotros"><div class="w">
+  <img src="img/cantera.jpg" alt="Canteras de mármol blanco en las montañas de Carrara">
+  <div>
+    <h2>Sobre nosotros</h2>
+    <p id="ab1">MARMISUD se dedica al abastecimiento y la comercialización internacional de mármol, granito y otras piedras naturales. Desde Carrara y otros centros productores, buscamos materiales según las necesidades de cada cliente y coordinamos su exportación hacia los mercados sudamericanos.</p>
+    <p id="ab2">El proyecto nace de la experiencia de su fundador con el mármol de Carrara y con envíos en contenedor a Perú. No somos una cantera ni un fabricante: somos el enlace entre los productores y quien necesita la piedra.</p>
+    <p class="note">El origen, el formato, la disponibilidad y las condiciones se especifican en cada propuesta.</p>
+  </div>
+</div></section>
+
+<style>
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:8px}
+.gal figure{flex:0 0 min(320px,78%);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:1.9;object-fit:cover;display:block}
+.gal figcaption{font-size:14px;color:var(--stone);margin-top:8px}
+.galbar{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.galbar button{width:46px;height:46px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+</style>
+<section id="galeria" style="padding-top:0"><div class="w">
+  <div class="galbar"><div><h2>Galería</h2><p class="note" style="margin:10px 0 0">Imágenes ilustrativas. Se sustituirán por fotos propias de bloques, placas, embalaje y contenedores.</p></div>
+  <div><button type="button" id="prev" aria-label="Anterior">‹</button> <button type="button" id="next" aria-label="Siguiente">›</button></div></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<style>
+#cotizacion{background:var(--inv);color:var(--invink)}
+#cotizacion .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+#f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#f label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.full{grid-column:1/-1}
+#f input,#f select,#f textarea{font:inherit;font-size:16px;padding:12px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:0;width:100%}
+select option{color:#000}
+#cotizacion .btn{background:var(--invink);color:var(--inv);justify-self:start}
+#ok{grid-column:1/-1;margin:0;font-weight:600}
+@media(max-width:800px){#cotizacion .w,#f{grid-template-columns:1fr}}
+</style>
+<section id="cotizacion"><div class="w">
+  <div><h2>Solicita tu cotización</h2><p style="margin-top:18px;opacity:.8">Cuéntanos tu proyecto y te enviaremos una propuesta con origen, formato, disponibilidad y condiciones.</p></div>
+  <form id="f" novalidate>
+    <label>País *<select required id="pais"><option value="">Selecciona tu país</option></select></label>
+    <label>Tipo de material *<select required id="qMat"><option value="">Selecciona un material</option><option>Mármol</option><option>Granito</option><option>Otra piedra natural</option><option>Aún no lo sé</option></select></label>
+    <label>Cantidad o formato *<input required id="qQty" placeholder="Ej. 50 m² o 10 bloques"></label>
+    <label>Correo electrónico *<input required type="email" autocomplete="email" id="qMail"></label>
+    <label class="full">Describe brevemente tu proyecto<textarea rows="4" id="qMsg"></textarea></label>
+    <button class="btn" type="submit">Enviar solicitud</button>
+    <p id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<style>
+#contacto h2{margin-bottom:32px}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:48px}
+.ch a{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);text-decoration:none;min-height:84px}
+.ch a:hover{border-color:var(--ink)}
+.ch svg{width:44px;height:44px;flex:none;overflow:visible}
+.ch b{display:block}.ch span{color:var(--stone);font-size:15px}
+.wa:hover svg,.wa:focus-visible svg,.fab:hover svg{animation:ring .7s ease-in-out}
+@keyframes ring{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-14deg) scale(1.12)}40%{transform:rotate(12deg) scale(1.12)}60%{transform:rotate(-8deg) scale(1.08)}80%{transform:rotate(5deg)}}
+.flap{transform-origin:22px 12px;transition:transform .35s ease}
+.ml:hover .flap,.ml:focus-visible .flap{transform:scaleY(-1)}
+.ml:hover .letter,.ml:focus-visible .letter{transform:translateY(-9px)}
+.letter{transition:transform .35s ease .1s}
+#contacto h3{margin-bottom:18px}
+.flags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.flags li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:15px;cursor:default}
+.flags svg{width:42px;height:28px;flex:none;box-shadow:0 0 0 1px var(--line);transform-origin:left center}
+.flags li:hover svg{animation:wave .9s ease-in-out}
+.flags .main{font-weight:700}
+@keyframes wave{0%,100%{transform:none}25%{transform:perspective(120px) rotateY(-22deg) skewY(-4deg) scale(1.12)}50%{transform:perspective(120px) rotateY(12deg) skewY(3deg) scale(1.12)}75%{transform:perspective(120px) rotateY(-8deg) skewY(-2deg) scale(1.06)}}
+.fab{position:fixed;right:18px;bottom:18px;z-index:9;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.fab svg{width:32px;height:32px}
+@media(max-width:700px){.ch{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:13px;color:var(--stone)}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section id="contacto"><div class="w">
+  <h2>Contacto</h2>
+  <div class="ch">
+    <a class="wa walink" href="https://wa.me/393317304689" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25d366" d="M12 1.5a10.4 10.4 0 0 0-9 15.6L1.5 22.5l5.6-1.5A10.4 10.4 0 1 0 12 1.5z"/><path fill="#fff" d="M8.3 6.6c.3-.6.6-.6.9-.6h.7c.2 0 .5.1.6.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6-.1l.7-.8c.2-.2.4-.3.7-.2l2 .9c.3.2.5.3.5.6 0 .9-.4 1.8-1.4 2.2-.9.4-2.2.4-4.2-.6-2.3-1.2-4-3.4-4.5-5-.4-1.4-.2-2.4.1-3z"/></svg><div><b>WhatsApp</b><span id="waNum">+39 331 730 4689</span></div></a>
+    <a class="ml" id="mailLink" href="#cotizacion"><svg viewBox="0 0 44 44" aria-hidden="true"><rect class="letter" x="9" y="10" width="26" height="20" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="12" width="36" height="24" fill="var(--bg)" stroke="currentColor" stroke-width="2"/><path class="flap" d="M4 12l18 13 18-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><div><b>Correo electrónico</b><span id="mailTxt">Por confirmar</span></div></a>
+  </div>
+  <h3>Países atendidos</h3>
+  <ul class="flags" id="flags"></ul>
+  <p class="note" style="margin-top:14px">Perú y Ecuador son los mercados iniciales; atendemos solicitudes de toda Sudamérica.</p>
+</div></section>
+<a class="fab walink" href="https://wa.me/393317304689" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 1.5a10.4 10.4 0 0 0-9 15.6L1.5 22.5l5.6-1.5A10.4 10.4 0 1 0 12 1.5z"/><path fill="#fff" d="M8.3 6.6c.3-.6.6-.6.9-.6h.7c.2 0 .5.1.6.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6-.1l.7-.8c.2-.2.4-.3.7-.2l2 .9c.3.2.5.3.5.6 0 .9-.4 1.8-1.4 2.2-.9.4-2.2.4-4.2-.6-2.3-1.2-4-3.4-4.5-5-.4-1.4-.2-2.4.1-3z"/></svg></a>
+<footer><div class="w">
+  <span>© 2026 MARMISUD · Mármoles y granitos del mundo</span>
+  <span>P. IVA por confirmar · Política de privacidad · Política de cookies</span>
+</div></footer>
+
+<style>
+#adm{display:none;padding:0 0 80px}
+body.admin>*:not(#adm):not(script):not(style){display:none!important}
+body.admin #adm{display:block}
+.abar{background:var(--inv);color:var(--invink);padding:16px 0}
+.abar .w{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.abar b{font-stretch:120%;margin-right:auto}.abar a{color:inherit}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:28px 0}
+.tabs button{font:inherit;font-weight:600;padding:12px 18px;min-height:44px;border:0;background:none;color:var(--stone);cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.pane{display:grid;gap:16px;max-width:900px}
+[hidden]{display:none!important}
+.pane label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.pane input,.pane textarea{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.row2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{border:1px solid var(--line);padding:16px;display:grid;gap:10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn2{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.del{border-color:#b3261e;color:#b3261e}
+.gitem{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:center}
+.gitem img{width:160px;aspect-ratio:1.6;object-fit:cover}
+.msg{font-size:14px;color:var(--stone);min-height:1.4em}
+.qt td,.qt th{font-size:14px}
+@media(max-width:700px){.row2{grid-template-columns:1fr}.gitem{grid-template-columns:1fr}}
+</style>
+<section id="adm" aria-label="Área reservada">
+  <div class="abar"><div class="w"><b>MARMISUD · Área reservada</b><a href="#inicio">Volver al sitio</a></div></div>
+  <div class="w">
+    <div id="aGate" class="pane" style="margin-top:40px"><h2>Área reservada</h2><p id="aGateMsg">Comprobando acceso…</p></div>
+    <div id="aApp" hidden>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-t="tx" aria-selected="true">Textos</button>
+        <button role="tab" data-t="ma" aria-selected="false">Materiales</button>
+        <button role="tab" data-t="ga" aria-selected="false">Galería</button>
+        <button role="tab" data-t="so" aria-selected="false">Solicitudes</button>
+      </div>
+      <form class="pane" id="p-tx">
+        <label>Titular de portada<input name="heroTitle"></label>
+        <label>Texto de portada<textarea name="heroText" rows="3"></textarea></label>
+        <label>Imagen de portada<input type="file" accept="image/*" id="heroFile"></label>
+        <label>Sobre nosotros · párrafo 1<textarea name="about1" rows="4"></textarea></label>
+        <label>Sobre nosotros · párrafo 2<textarea name="about2" rows="4"></textarea></label>
+        <div class="row2"><label>WhatsApp<input name="whatsapp"></label><label>Correo electrónico<input name="email" type="email"></label></div>
+        <div class="acts"><button class="btn" type="submit">Guardar textos</button><span class="msg" id="txMsg"></span></div>
+      </form>
+      <div class="pane" id="p-ma" hidden>
+        <div id="maList" class="pane"></div>
+        <div class="acts"><button class="btn" type="button" id="maAdd">Añadir material</button><span class="msg" id="maMsg"></span></div>
+      </div>
+      <div class="pane" id="p-ga" hidden>
+        <div class="acts"><label class="btn" style="cursor:pointer">Subir foto<input type="file" accept="image/*" id="gaFile" hidden></label><span class="msg" id="gaMsg"></span></div>
+        <div id="gaList" class="pane"></div>
+      </div>
+      <div class="pane" id="p-so" hidden>
+        <p class="note" id="soNote"></p>
+        <div class="scroll"><table class="qt stack"><thead><tr><th>Fecha</th><th>País</th><th>Material</th><th>Cantidad</th><th>Correo</th><th>Proyecto</th></tr></thead><tbody id="soList"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const rows=[["Blanco Carrara","Carrara, Italia","Blanco con vetas grises","Pulido / apomazado","Bloque, placa o a medida","Por pedido"],["Granito gris","Por confirmar","Gris moteado","Flameado / pulido","Placa o a medida","Por pedido"],["Mármol negro","Por confirmar","Negro con vetas blancas","Pulido","Placa","Por pedido"]];
+const h=["Material","Origen","Color","Acabado","Medidas","Disponibilidad"];
+const $=id=>document.getElementById(id);
+const el=(t,a={},kids=[])=>{const e=document.createElement(t);for(const k in a){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k])}kids.forEach(c=>e.append(c));return e};
+const fichas=list=>$('fichas').replaceChildren(...list.map(r=>el('tr',{},r.map((c,i)=>el('td',{'data-l':h[i],text:c||'—'})))));
+fichas(rows);
+const g=[["cantera","Canteras de mármol en los Alpes Apuanos"],["contenedor","Carga de placas en contenedor"],["vetas","Detalle de vetas de mármol blanco"],["construccion","Bloques listos para transporte"],["embalaje","Placas embaladas en cajas de madera"]];
+const gal=document.getElementById('gal');
+const imgUrl=x=>x.assetId?'/_blob/'+encodeURIComponent(x.assetId):(/^img\/[\w-]+\.jpg$/.test(x.src||'')?x.src:'');
+const galRender=list=>gal.replaceChildren(...list.map(x=>el('figure',{},[el('img',{src:imgUrl(x),alt:x.caption||''}),el('figcaption',{text:x.caption||''})])));
+galRender(g.map(([s,t])=>({src:'img/'+s+'.jpg',caption:t})));
+const mv=d=>gal.scrollBy({left:d*gal.clientWidth*.8,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>mv(-1);document.getElementById('next').onclick=()=>mv(1);
+gal.tabIndex=0;gal.onkeydown=e=>{if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1)};
+
+const F={
+pe:'<rect width="3" height="2" fill="#d91023"/><rect x="1" width="1" height="2" fill="#fff"/>',
+ec:'<rect width="3" height="2" fill="#ffdd00"/><rect y="1" width="3" height=".5" fill="#034ea2"/><rect y="1.5" width="3" height=".5" fill="#ed1c24"/><circle cx="1.5" cy="1" r=".28" fill="#b88a2e"/>',
+ar:'<rect width="3" height="2" fill="#74acdf"/><rect y=".667" width="3" height=".667" fill="#fff"/><circle cx="1.5" cy="1" r=".2" fill="#f6b40e"/>',
+bo:'<rect width="3" height="2" fill="#007934"/><rect width="3" height="1.333" fill="#f9e300"/><rect width="3" height=".667" fill="#d52b1e"/>',
+br:'<rect width="3" height="2" fill="#009c3b"/><path d="M1.5 .25 2.75 1 1.5 1.75.25 1z" fill="#ffdf00"/><circle cx="1.5" cy="1" r=".4" fill="#002776"/>',
+cl:'<rect width="3" height="2" fill="#d52b1e"/><rect width="3" height="1" fill="#fff"/><rect width="1" height="1" fill="#0039a6"/><path d="M.5.2l.12.36h.38l-.3.22.11.36L.5.92.19 1.14l.11-.36-.3-.22h.38z" fill="#fff" transform="translate(0 -.03)"/>',
+co:'<rect width="3" height="2" fill="#ce1126"/><rect width="3" height="1.5" fill="#003893"/><rect width="3" height="1" fill="#fcd116"/>',
+gy:'<rect width="3" height="2" fill="#009e49"/><path d="M0 0 3 1 0 2z" fill="#fff"/><path d="M0 .1 2.7 1 0 1.9z" fill="#fcd116"/><path d="M0 0 1.5 1 0 2z" fill="#000"/><path d="M0 .15 1.3 1 0 1.85z" fill="#ce1126"/>',
+py:'<rect width="3" height="2" fill="#0038a8"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#d52b1e"/><circle cx="1.5" cy="1" r=".18" fill="none" stroke="#0038a8" stroke-width=".05"/>',
+sr:'<rect width="3" height="2" fill="#377e3f"/><rect y=".4" width="3" height="1.2" fill="#fff"/><rect y=".55" width="3" height=".9" fill="#b40a2d"/><path d="M1.5.72l.07.2h.21l-.17.13.07.2-.18-.13-.18.13.07-.2-.17-.13h.21z" fill="#ecc81d"/>',
+uy:'<rect width="3" height="2" fill="#fff"/><g fill="#0038a8"><rect y=".222" width="3" height=".222"/><rect y=".667" width="3" height=".222"/><rect y="1.111" width="3" height=".222"/><rect y="1.556" width="3" height=".222"/></g><rect width="1.1" height="1.1" fill="#fff"/><circle cx=".55" cy=".55" r=".24" fill="#fcd116"/>',
+ve:'<rect width="3" height="2" fill="#cf142b"/><rect width="3" height="1.333" fill="#00247d"/><rect width="3" height=".667" fill="#ffcc00"/><g fill="#fff"><circle cx="1.1" cy="1.1" r=".05"/><circle cx="1.3" cy=".9" r=".05"/><circle cx="1.5" cy=".85" r=".05"/><circle cx="1.7" cy=".9" r=".05"/><circle cx="1.9" cy="1.1" r=".05"/></g>'};
+const C=[["pe","Perú",1],["ec","Ecuador",1],["ar","Argentina"],["bo","Bolivia"],["br","Brasil"],["cl","Chile"],["co","Colombia"],["gy","Guyana"],["py","Paraguay"],["sr","Surinam"],["uy","Uruguay"],["ve","Venezuela"]];
+document.getElementById('flags').innerHTML=C.map(([k,n,m])=>`<li${m?' class="main"':''}><svg viewBox="0 0 3 2" role="img" aria-label="Bandera de ${n}">${F[k]}</svg>${n}</li>`).join('');
+const pais=document.getElementById('pais');
+pais.innerHTML+=["Perú","Ecuador","Argentina","Bolivia","Brasil","Chile","Colombia","Guyana","Paraguay","Surinam","Uruguay","Venezuela","Otro"].map(p=>`<option>${p}</option>`).join('');
+const f=document.getElementById('f'),ok=document.getElementById('ok');
+f.onsubmit=e=>{e.preventDefault();
+  if(!f.checkValidity()){ok.textContent='Completa los campos con asterisco y un correo válido.';return}
+  saveQuote();};
+
+/* ---------- CMS ---------- */
+let db=null,user=null,assets=null,site={},canEdit=false,uid=null;let dbState='pending';
+const show=()=>{const a=location.hash==='#admin';document.body.classList.toggle('admin',a);if(a){scrollTo(0,0);gate()}};
+addEventListener('hashchange',show);show();
+const applySite=d=>{site=d;
+  if(d.heroTitle)$('hTitle').textContent=d.heroTitle;
+  if(d.heroText)$('hText').textContent=d.heroText;
+  if(d.about1)$('ab1').textContent=d.about1;
+  if(d.about2)$('ab2').textContent=d.about2;
+  if(d.heroImage)$('hImg').src='/_blob/'+encodeURIComponent(d.heroImage);
+  if(d.whatsapp){const n=String(d.whatsapp).replace(/\D/g,'');$('waNum').textContent=d.whatsapp;document.querySelectorAll('.walink').forEach(a=>a.href='https://wa.me/'+n)}
+  if(d.email&&/^[^\s@<>"']+@[^\s@<>"']+$/.test(d.email)){$('mailTxt').textContent=d.email;$('mailLink').href='mailto:'+d.email}
+  const f=$('p-tx');if(document.activeElement?.form!==f)['heroTitle','heroText','about1','about2','whatsapp','email'].forEach(k=>{f.elements[k].value=d[k]||''});};
+let mats=[],gals=[];
+(async()=>{
+  try{db=await claude.use('db')}catch(x){db=null}
+  dbState=db?'ok':'none';if(!db){if(location.hash==='#admin')gate();return}
+  user=await claude.use('user');
+  db.doc('cms/site').onSnapshot(s=>{if(s.exists)applySite(s.data())},()=>{});
+  db.collection('cms/site/materials').orderBy('order').onSnapshot(s=>{mats=s.docs.map(d=>({id:d.id,...d.data()}));if(mats.length)fichas(mats.map(m=>[m.name,m.origin,m.color,m.finish,m.sizes,m.avail]));renderMats()},()=>{});
+  db.collection('cms/site/gallery').orderBy('order').onSnapshot(s=>{gals=s.docs.map(d=>({id:d.id,...d.data()}));if(gals.length)galRender(gals);renderGal()},()=>{});
+  if(location.hash==='#admin')gate();
+})();
+async function gate(){
+  if(dbState==='pending'){$('aGateMsg').textContent='Comprobando acceso…';return}
+  if(!db){$('aGateMsg').textContent='El área reservada solo funciona con la sesión iniciada en claude.ai.';return}
+  canEdit=!!(await user?.canEdit());
+  if(!canEdit){$('aGateMsg').textContent='Acceso reservado a los editores del sitio. Pide al propietario que te invite como Editor.';$('aApp').hidden=true;$('aGate').hidden=false;return}
+  $('aGate').hidden=true;$('aApp').hidden=false;
+  assets=await claude.use('assets');
+  if(!soSub)subQuotes();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tx','ma','ga','so'].forEach(t=>$('p-'+t).hidden=t!==b.dataset.t)});
+const flash=(id,t)=>{$(id).textContent=t};
+$('p-tx').onsubmit=async e=>{e.preventDefault();const f=e.target,d={...site};
+  ['heroTitle','heroText','about1','about2','whatsapp','email'].forEach(k=>d[k]=f.elements[k].value.trim());
+  try{flash('txMsg','Guardando…');await db.doc('cms/site').set(d);flash('txMsg','Textos guardados y publicados.')}catch(x){flash('txMsg','No se pudo guardar: '+(x.message||x.code))}};
+$('heroFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;
+  if(!assets){flash('txMsg','La subida de imágenes no está disponible.');return}
+  try{flash('txMsg','Subiendo imagen…');const a=await assets.upload(file);await db.doc('cms/site').set({...site,heroImage:a.id});flash('txMsg','Imagen de portada actualizada.')}catch(x){flash('txMsg','No se pudo subir: '+(x.message||x.code))}e.target.value=''};
+const MF=[['name','Material'],['origin','Origen'],['color','Color'],['finish','Acabado'],['sizes','Medidas'],['avail','Disponibilidad']];
+function renderMats(){const L=$('maList');if(!L||L.contains(document.activeElement))return;
+  L.replaceChildren(...mats.map(m=>{const ins={};const c=el('div',{class:'card'},[el('div',{class:'row2'},MF.map(([k,t])=>{const i=el('input',{'aria-label':t,placeholder:t});i.value=m[k]||'';ins[k]=i;return el('label',{},[t,i])}))]);
+    const sv=el('button',{class:'btn2',type:'button',text:'Guardar'}),dl=el('button',{class:'btn2 del',type:'button',text:'Eliminar'});
+    sv.onclick=async()=>{const d={order:m.order||Date.now()};MF.forEach(([k])=>d[k]=ins[k].value.trim());try{await db.doc('cms/site/materials/'+m.id).set(d);flash('maMsg','Material guardado.')}catch(x){flash('maMsg','Error: '+(x.message||x.code))}};
+    dl.onclick=async()=>{if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='¿Eliminar? Pulsa otra vez';return}try{await db.doc('cms/site/materials/'+m.id).delete();flash('maMsg','Material eliminado.')}catch(x){flash('maMsg','Error: '+(x.message||x.code))}};
+    c.append(el('div',{class:'acts'},[sv,dl]));return c}))}
+$('maAdd').onclick=async()=>{try{await db.collection('cms/site/materials').add({name:'Nuevo material',origin:'',color:'',finish:'',sizes:'',avail:'Por pedido',order:Date.now()});flash('maMsg','Material añadido: complétalo y guarda.')}catch(x){flash('maMsg','Error: '+(x.message||x.code))}};
+function renderGal(){const L=$('gaList');if(!L||L.contains(document.activeElement))return;
+  L.replaceChildren(...gals.map(g=>{const i=el('input',{'aria-label':'Pie de foto'});i.value=g.caption||'';
+    const sv=el('button',{class:'btn2',type:'button',text:'Guardar'}),dl=el('button',{class:'btn2 del',type:'button',text:'Quitar'});
+    sv.onclick=async()=>{try{await db.doc('cms/site/gallery/'+g.id).update({caption:i.value.trim()});flash('gaMsg','Pie de foto guardado.')}catch(x){flash('gaMsg','Error: '+(x.message||x.code))}};
+    dl.onclick=async()=>{if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='¿Quitar? Pulsa otra vez';return}try{await db.doc('cms/site/gallery/'+g.id).delete();flash('gaMsg','Foto quitada de la galería.')}catch(x){flash('gaMsg','Error: '+(x.message||x.code))}};
+    return el('div',{class:'card gitem'},[el('img',{src:imgUrl(g),alt:''}),el('div',{class:'pane'},[el('label',{},['Pie de foto',i]),el('div',{class:'acts'},[sv,dl])])])}))}
+$('gaFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;
+  if(!assets){flash('gaMsg','La subida de imágenes no está disponible.');return}
+  try{flash('gaMsg','Subiendo…');const a=await assets.upload(file);await db.collection('cms/site/gallery').add({assetId:a.id,caption:file.name.replace(/\.[^.]+$/,''),order:Date.now()});flash('gaMsg','Foto añadida a la galería.')}catch(x){flash('gaMsg','No se pudo subir: '+(x.message||x.code))}e.target.value=''};
+let soSub=null;
+function subQuotes(){soSub=db.collection('quotes').onSnapshot(s=>{
+  const all=s.docs.flatMap(d=>(d.data().items||[])).sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+  $('soNote').textContent=all.length?all.length+' solicitudes recibidas.':'Todavía no hay solicitudes.';
+  $('soList').replaceChildren(...all.map(q=>el('tr',{},[q.at?new Date(q.at).toLocaleString('es'):'',q.pais,q.material,q.cantidad,q.email,q.msg].map((v,i)=>el('td',{'data-l':['Fecha','País','Material','Cantidad','Correo','Proyecto'][i],text:v||''})))))},()=>{})}
+async function saveQuote(){
+  const q={at:new Date().toISOString(),pais:pais.value,material:$('qMat').value,cantidad:$('qQty').value.trim(),email:$('qMail').value.trim(),msg:$('qMsg').value.trim()};
+  if(!db||!user){ok.textContent='Borrador: el formulario no está conectado en esta vista, la solicitud no se ha enviado.';return}
+  try{uid=uid||await user.id();if(!uid)throw 0;const r=db.doc('quotes/'+uid);const s=await r.get();const items=s.exists?[...(s.data().items||[])]:[];items.push(q);await r.set({items:items.slice(-50)});ok.textContent='Solicitud enviada. Te responderemos con una propuesta.';f.reset()}
+  catch(x){ok.textContent='Borrador: en esta vista no se pueden guardar solicitudes. En el sitio final el formulario enviará los datos.'}}
+
+}
+</script>
+</body>
+</html>
