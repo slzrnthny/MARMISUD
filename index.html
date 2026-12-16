@@ -294,9 +294,16 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
 <footer><div class="w">
   <span>© 2026 MARMISUD · Mármoles y granitos del mundo</span>
   <span>P. IVA por confirmar · Política de privacidad · Política de cookies</span>
+  <a class="btn2 cms-link" href="#admin"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Área reservada</a>
 </div></footer>
 
 <style>
+footer .w{align-items:center;padding-bottom:72px}
+.cms-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.cms-link:hover{background:var(--ink);color:var(--bg)}
+#aGate{max-width:410px;margin:clamp(36px,10vh,110px) auto}
+#aGate .btn{justify-content:center;cursor:pointer}
+#aGateMsg{margin:0;min-height:1.6em;color:#963c23}
 #adm{display:none;padding:0 0 80px}
 body.admin>*:not(#adm):not(script):not(style){display:none!important}
 body.admin #adm{display:block}
@@ -324,21 +331,31 @@ body.admin #adm{display:block}
 <section id="adm" aria-label="Área reservada">
   <div class="abar"><div class="w"><b>MARMISUD · Área reservada</b><a href="#inicio">Volver al sitio</a></div></div>
   <div class="w">
-    <div id="aGate" class="pane" style="margin-top:40px"><h2>Área reservada</h2><p id="aGateMsg">Comprobando acceso…</p></div>
+    <form id="aGate" class="pane" method="post">
+      <h2>Área reservada</h2>
+      <label>Usuario<input id="cmsUser" autocomplete="username" autocapitalize="off" required></label>
+      <label>Contraseña<input id="cmsPass" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit">Entrar</button>
+      <p id="aGateMsg" role="alert"></p>
+    </form>
     <div id="aApp" hidden>
+      <p>Los cambios se guardan en este navegador. Para publicarlos, descarga cms.json y súbelo a la raíz del repositorio en GitHub.</p>
+      <div class="acts"><button class="btn2" id="downloadCms">Descargar cms.json</button>
+      <a href="https://github.com/slzrnthny/MARMISUD/upload/main" target="_blank" rel="noopener">Subir a GitHub</a>
+      <button class="btn2" id="resetCms">Descartar borrador</button>
+      <button class="btn2" id="logoutCms">Cerrar sesión</button></div>
       <div class="tabs" role="tablist">
         <button role="tab" data-t="tx" aria-selected="true">Textos</button>
         <button role="tab" data-t="ma" aria-selected="false">Materiales</button>
         <button role="tab" data-t="ga" aria-selected="false">Galería</button>
-        <button role="tab" data-t="so" aria-selected="false">Solicitudes</button>
       </div>
       <form class="pane" id="p-tx">
         <label>Titular de portada<input name="heroTitle"></label>
         <label>Texto de portada<textarea name="heroText" rows="3"></textarea></label>
-        <label>Imagen de portada<input type="file" accept="image/*" id="heroFile"></label>
+        <label>Imagen de portada<input type="file" accept="image/*" id="heroFile"></label><button class="btn2" type="button" id="restoreVideo">Restaurar vídeo</button>
         <label>Sobre nosotros · párrafo 1<textarea name="about1" rows="4"></textarea></label>
         <label>Sobre nosotros · párrafo 2<textarea name="about2" rows="4"></textarea></label>
-        <div class="row2"><label>WhatsApp<input name="whatsapp"></label><label>Correo electrónico<input name="email" type="email"></label></div>
+        <div class="row2"><label>WhatsApp<input name="whatsapp" required pattern="[0-9]{6,15}"></label><label>Correo electrónico<input name="email" required type="email"></label></div>
         <div class="acts"><button class="btn" type="submit">Guardar textos</button><span class="msg" id="txMsg"></span></div>
       </form>
       <div class="pane" id="p-ma" hidden>
@@ -349,10 +366,7 @@ body.admin #adm{display:block}
         <div class="acts"><label class="btn" style="cursor:pointer">Subir foto<input type="file" accept="image/*" id="gaFile" hidden></label><span class="msg" id="gaMsg"></span></div>
         <div id="gaList" class="pane"></div>
       </div>
-      <div class="pane" id="p-so" hidden>
-        <p class="note" id="soNote"></p>
-        <div class="scroll"><table class="qt stack"><thead><tr><th>Fecha</th><th>País</th><th>Material</th><th>Cantidad</th><th>Correo</th><th>Proyecto</th></tr></thead><tbody id="soList"></tbody></table></div>
-      </div>
+
     </div>
   </div>
 </section>
@@ -367,7 +381,7 @@ const fichas=list=>$('fichas').replaceChildren(...list.map(r=>el('tr',{},r.map((
 fichas(rows);
 const g=[["cantera","Canteras de mármol en los Alpes Apuanos"],["contenedor","Carga de placas en contenedor"],["vetas","Detalle de vetas de mármol blanco"],["construccion","Bloques listos para transporte"],["embalaje","Placas embaladas en cajas de madera"]];
 const gal=document.getElementById('gal');
-const imgUrl=x=>x.assetId?'/_blob/'+encodeURIComponent(x.assetId):(/^img\/[\w-]+\.jpg$/.test(x.src||'')?x.src:'');
+const imgUrl=x=>x.assetId?x.assetId:(/^img\/[\w-]+\.jpg$/.test(x.src||'')?x.src:'');
 const galRender=list=>gal.replaceChildren(...list.map(x=>el('figure',{},[el('img',{src:imgUrl(x),alt:x.caption||''}),el('figcaption',{text:x.caption||''})])));
 galRender(g.map(([s,t])=>({src:'img/'+s+'.jpg',caption:t})));
 const mv=d=>gal.scrollBy({left:d*gal.clientWidth*.8,behavior:'smooth'});
@@ -391,7 +405,7 @@ const C=[["pe","Perú",1],["ec","Ecuador",1],["ar","Argentina"],["bo","Bolivia"]
 document.getElementById('flags').innerHTML=C.map(([k,n,m])=>`<li${m?' class="main"':''}><svg viewBox="0 0 3 2" role="img" aria-label="Bandera de ${n}">${F[k]}</svg>${n}</li>`).join('');
 
 /* ---------- Idioma ES / IT ---------- */
-const IT={"o por correo:":"oppure via email:","Escríbenos directamente por WhatsApp: cuéntanos tu proyecto y te enviaremos una propuesta con origen, formato, disponibilidad y condiciones.":"Scrivici direttamente su WhatsApp: raccontaci il tuo progetto e ti invieremo una proposta con origine, formato, disponibilità e condizioni.","Solicita tu cotización por WhatsApp":"Richiedi il preventivo su WhatsApp","Orígenes posibles según disponibilidad":"Origini possibili in base alla disponibilità","No es stock confirmado: el origen se indica en cada propuesta.":"Non è stock confermato: l'origine è indicata in ogni proposta.","Mapa de orígenes: Italia, Egipto, India y China":"Mappa delle origini: Italia, Egitto, India e Cina","Corte a medida":"Taglio su misura","Servicio general de corte de mármoles, granitos y piedras naturales según las medidas de tu proyecto.":"Servizio di taglio di marmi, graniti e pietre naturali secondo le misure del tuo progetto.","Ejemplo: baldosa de 80 × 40 cm":"Esempio: piastrella da 80 × 40 cm","Materiales:":"Materiali:","mármoles · granitos · piedras naturales":"marmi · graniti · pietre naturali","Orígenes según disponibilidad:":"Origini in base alla disponibilità:","Carrara, Italia y otros centros productores":"Carrara, Italia e altri centri produttivi","Piezas de mármol y granito cortadas en distintas formas y tamaños":"Pezzi di marmo e granito tagliati in forme e misure diverse","Baldosa de mármol de 80 × 40 cm":"Piastrella di marmo da 80 × 40 cm","Borrador para revisión · textos, imágenes y datos por confirmar con el cliente": "Bozza per revisione · testi, immagini e dati da confermare con il cliente", "Mármoles y granitos del mundo": "Marmi e graniti dal mondo", "Materiales": "Materiali", "Sectores": "Settori", "Cómo trabajamos": "Come lavoriamo", "Sobre nosotros": "Chi siamo", "Contacto": "Contatti", "Solicitar cotización": "Richiedi un preventivo", "Piedra natural para Sudamérica": "Pietra naturale per il Sudamerica", "Mármoles, granitos y otras piedras naturales de distintos orígenes, con abastecimiento y coordinación de exportación para los mercados sudamericanos.": "Marmi, graniti e altre pietre naturali di diverse provenienze, con approvvigionamento e coordinamento dell'esportazione verso i mercati sudamericani.", "Origen claro": "Origine chiara", "Cada propuesta indica de dónde viene el material.": "Ogni proposta indica da dove proviene il materiale.", "Material según el proyecto": "Materiale su misura per il progetto", "Buscamos la piedra que pide cada cliente, no un catálogo fijo.": "Cerchiamo la pietra che chiede ogni cliente, non un catalogo fisso.", "Exportación coordinada": "Esportazione coordinata", "Embalaje, documentos y envío hasta Sudamérica.": "Imballaggio, documenti e spedizione fino in Sudamerica.", "Trabajamos con mármoles, granitos y otras piedras naturales. Formato, acabado y disponibilidad se confirman en cada pedido.": "Lavoriamo con marmi, graniti e altre pietre naturali. Formato, finitura e disponibilità si confermano per ogni ordine.", "Mármol": "Marmo", "Blancos de Carrara y otros mármoles claros y oscuros, en bloque, placa o a medida.": "Bianchi di Carrara e altri marmi chiari e scuri, in blocchi, lastre o su misura.", "Granitos para exterior, pavimentos y piezas de alta resistencia.": "Graniti per esterni, pavimentazioni e pezzi ad alta resistenza.", "Otras piedras": "Altre pietre", "Otras piedras naturales según lo que necesite el proyecto.": "Altre pietre naturali in base alle esigenze del progetto.", "Cómo se presenta cada material": "Come presentiamo ogni materiale", "Material": "Materiale", "Origen": "Origine", "Color": "Colore", "Acabado": "Finitura", "Medidas": "Misure", "Disponibilidad": "Disponibilità", "Blanco Carrara": "Bianco Carrara", "Blanco con vetas grises": "Bianco con venature grigie", "Pulido / apomazado": "Lucidato / levigato", "Bloque, placa o a medida": "Blocco, lastra o su misura", "Por pedido": "Su ordinazione", "Granito gris": "Granito grigio", "Por confirmar": "Da confermare", "Gris moteado": "Grigio puntinato", "Flameado / pulido": "Fiammato / lucidato", "Placa o a medida": "Lastra o su misura", "Mármol negro": "Marmo nero", "Negro con vetas blancas": "Nero con venature bianche", "Pulido": "Lucidato", "Placa": "Lastra", "Ficha de ejemplo: los materiales y datos reales se cargarán cuando estén confirmados con los proveedores.": "Scheda di esempio: i materiali e i dati reali saranno inseriti quando confermati con i fornitori.", "Orígenes posibles": "Origini possibili", "Egipto": "Egitto", "China": "Cina", "Según disponibilidad; no es stock confirmado.": "In base alla disponibilità; non è stock confermato.", "Arte funerario": "Arte funeraria", "Mármol y granito para lápidas, monumentos y capillas.": "Marmo e granito per lapidi, monumenti e cappelle.", "Arquitectura e interiores": "Architettura e interni", "Revestimientos, suelos, encimeras y piezas a medida.": "Rivestimenti, pavimenti, piani e pezzi su misura.", "Construcción": "Edilizia", "Bloques, placas y formatos para obra.": "Blocchi, lastre e formati per il cantiere.", "Solicitud": "Richiesta", "Nos indicas país, material, cantidad o formato y el tipo de proyecto.": "Ci indichi paese, materiale, quantità o formato e il tipo di progetto.", "Abastecimiento": "Approvvigionamento", "Buscamos el material en Carrara o en otros países productores.": "Cerchiamo il materiale a Carrara o in altri paesi produttori.", "Selección": "Selezione", "Revisamos el material y confirmamos formato, acabado y condiciones.": "Controlliamo il materiale e confermiamo formato, finitura e condizioni.", "Embalaje y exportación": "Imballaggio ed esportazione", "Coordinamos embalaje, contenedor y envío hacia Sudamérica.": "Coordiniamo imballaggio, container e spedizione verso il Sudamerica.", "MARMISUD se dedica al abastecimiento y la comercialización internacional de mármol, granito y otras piedras naturales. Desde Carrara y otros centros productores, buscamos materiales según las necesidades de cada cliente y coordinamos su exportación hacia los mercados sudamericanos.": "MARMISUD si occupa dell'approvvigionamento e della commercializzazione internazionale di marmo, granito e altre pietre naturali. Da Carrara e da altri centri produttivi cerchiamo i materiali in base alle esigenze di ogni cliente e ne coordiniamo l'esportazione verso i mercati sudamericani.", "El proyecto nace de la experiencia de su fundador con el mármol de Carrara y con envíos en contenedor a Perú. No somos una cantera ni un fabricante: somos el enlace entre los productores y quien necesita la piedra.": "Il progetto nasce dall'esperienza del suo fondatore con il marmo di Carrara e con le spedizioni in container verso il Perù. Non siamo una cava né un produttore: siamo il collegamento tra i produttori e chi ha bisogno della pietra.", "El origen, el formato, la disponibilidad y las condiciones se especifican en cada propuesta.": "Origine, formato, disponibilità e condizioni sono indicati in ogni proposta.", "Galería": "Galleria", "Imágenes ilustrativas. Se sustituirán por fotos propias de bloques, placas, embalaje y contenedores.": "Immagini illustrative. Saranno sostituite da foto reali di blocchi, lastre, imballaggi e container.", "Canteras de mármol en los Alpes Apuanos": "Cave di marmo nelle Alpi Apuane", "Carga de placas en contenedor": "Carico di lastre nel container", "Detalle de vetas de mármol blanco": "Dettaglio delle venature del marmo bianco", "Bloques listos para transporte": "Blocchi pronti per il trasporto", "Placas embaladas en cajas de madera": "Lastre imballate in casse di legno", "Solicita tu cotización": "Richiedi il tuo preventivo", "Cuéntanos tu proyecto y te enviaremos una propuesta con origen, formato, disponibilidad y condiciones.": "Raccontaci il tuo progetto e ti invieremo una proposta con origine, formato, disponibilità e condizioni.", "País *": "Paese *", "Selecciona tu país": "Seleziona il tuo paese", "Perú": "Perù", "Brasil": "Brasile", "Chile": "Cile", "Surinam": "Suriname", "Otro": "Altro", "Tipo de material *": "Tipo di materiale *", "Selecciona un material": "Seleziona un materiale", "Otra piedra natural": "Altra pietra naturale", "Aún no lo sé": "Non lo so ancora", "Cantidad o formato *": "Quantità o formato *", "Correo electrónico *": "Email *", "Describe brevemente tu proyecto": "Descrivi brevemente il tuo progetto", "Enviar solicitud": "Invia richiesta", "Correo electrónico": "Email", "Países atendidos": "Paesi serviti", "Perú y Ecuador son los mercados iniciales; atendemos solicitudes de toda Sudamérica.": "Perù ed Ecuador sono i mercati iniziali; rispondiamo a richieste da tutto il Sudamerica.", "© 2026 MARMISUD · Mármoles y granitos del mundo": "© 2026 MARMISUD · Marmi e graniti dal mondo", "P. IVA por confirmar · Política de privacidad · Política de cookies": "P. IVA da confermare · Privacy policy · Cookie policy", "MARMISUD, inicio": "MARMISUD, home", "Principal": "Principale", "Anterior": "Precedente", "Siguiente": "Successiva", "Ej. 50 m² o 10 bloques": "Es. 50 m² o 10 blocchi", "Escribir por WhatsApp": "Scrivi su WhatsApp", "Placas de mármol blanco, negro y granito apoyadas en fila sobre un suelo claro": "Lastre di marmo bianco, nero e granito appoggiate in fila su un pavimento chiaro", "Muestras de mármol blanco, granito gris y mármol negro": "Campioni di marmo bianco, granito grigio e marmo nero", "Cruz y monumento de mármol blanco en un cementerio": "Croce e monumento in marmo bianco in un cimitero", "Fachada de edificio revestida en mármol blanco": "Facciata di un edificio rivestita in marmo bianco", "Bloques de mármol blanco en un patio de piedra": "Blocchi di marmo bianco in un deposito di pietra", "Bloque de mármol recién extraído en la cantera": "Blocco di marmo appena estratto in cava", "Corte de un bloque de mármol": "Taglio di un blocco di marmo", "Placas de mármol embaladas en cajas de madera": "Lastre di marmo imballate in casse di legno", "Canteras de mármol blanco en las montañas de Carrara": "Cave di marmo bianco sulle montagne di Carrara", "Completa los campos con asterisco y un correo válido.": "Compila i campi con l'asterisco e inserisci un'email valida.", "Borrador: el formulario no está conectado en esta vista, la solicitud no se ha enviado.": "Bozza: il modulo non è collegato in questa versione, la richiesta non è stata inviata.", "Borrador: en esta vista no se pueden guardar solicitudes. En el sitio final el formulario enviará los datos.": "Bozza: in questa versione le richieste non vengono salvate. Nel sito finale il modulo invierà i dati.", "Solicitud enviada. Te responderemos con una propuesta.": "Richiesta inviata. Ti risponderemo con una proposta."};
+const IT={"Área reservada":"Area riservata","o por correo:":"oppure via email:","Escríbenos directamente por WhatsApp: cuéntanos tu proyecto y te enviaremos una propuesta con origen, formato, disponibilidad y condiciones.":"Scrivici direttamente su WhatsApp: raccontaci il tuo progetto e ti invieremo una proposta con origine, formato, disponibilità e condizioni.","Solicita tu cotización por WhatsApp":"Richiedi il preventivo su WhatsApp","Orígenes posibles según disponibilidad":"Origini possibili in base alla disponibilità","No es stock confirmado: el origen se indica en cada propuesta.":"Non è stock confermato: l'origine è indicata in ogni proposta.","Mapa de orígenes: Italia, Egipto, India y China":"Mappa delle origini: Italia, Egitto, India e Cina","Corte a medida":"Taglio su misura","Servicio general de corte de mármoles, granitos y piedras naturales según las medidas de tu proyecto.":"Servizio di taglio di marmi, graniti e pietre naturali secondo le misure del tuo progetto.","Ejemplo: baldosa de 80 × 40 cm":"Esempio: piastrella da 80 × 40 cm","Materiales:":"Materiali:","mármoles · granitos · piedras naturales":"marmi · graniti · pietre naturali","Orígenes según disponibilidad:":"Origini in base alla disponibilità:","Carrara, Italia y otros centros productores":"Carrara, Italia e altri centri produttivi","Piezas de mármol y granito cortadas en distintas formas y tamaños":"Pezzi di marmo e granito tagliati in forme e misure diverse","Baldosa de mármol de 80 × 40 cm":"Piastrella di marmo da 80 × 40 cm","Borrador para revisión · textos, imágenes y datos por confirmar con el cliente": "Bozza per revisione · testi, immagini e dati da confermare con il cliente", "Mármoles y granitos del mundo": "Marmi e graniti dal mondo", "Materiales": "Materiali", "Sectores": "Settori", "Cómo trabajamos": "Come lavoriamo", "Sobre nosotros": "Chi siamo", "Contacto": "Contatti", "Solicitar cotización": "Richiedi un preventivo", "Piedra natural para Sudamérica": "Pietra naturale per il Sudamerica", "Mármoles, granitos y otras piedras naturales de distintos orígenes, con abastecimiento y coordinación de exportación para los mercados sudamericanos.": "Marmi, graniti e altre pietre naturali di diverse provenienze, con approvvigionamento e coordinamento dell'esportazione verso i mercati sudamericani.", "Origen claro": "Origine chiara", "Cada propuesta indica de dónde viene el material.": "Ogni proposta indica da dove proviene il materiale.", "Material según el proyecto": "Materiale su misura per il progetto", "Buscamos la piedra que pide cada cliente, no un catálogo fijo.": "Cerchiamo la pietra che chiede ogni cliente, non un catalogo fisso.", "Exportación coordinada": "Esportazione coordinata", "Embalaje, documentos y envío hasta Sudamérica.": "Imballaggio, documenti e spedizione fino in Sudamerica.", "Trabajamos con mármoles, granitos y otras piedras naturales. Formato, acabado y disponibilidad se confirman en cada pedido.": "Lavoriamo con marmi, graniti e altre pietre naturali. Formato, finitura e disponibilità si confermano per ogni ordine.", "Mármol": "Marmo", "Blancos de Carrara y otros mármoles claros y oscuros, en bloque, placa o a medida.": "Bianchi di Carrara e altri marmi chiari e scuri, in blocchi, lastre o su misura.", "Granitos para exterior, pavimentos y piezas de alta resistencia.": "Graniti per esterni, pavimentazioni e pezzi ad alta resistenza.", "Otras piedras": "Altre pietre", "Otras piedras naturales según lo que necesite el proyecto.": "Altre pietre naturali in base alle esigenze del progetto.", "Cómo se presenta cada material": "Come presentiamo ogni materiale", "Material": "Materiale", "Origen": "Origine", "Color": "Colore", "Acabado": "Finitura", "Medidas": "Misure", "Disponibilidad": "Disponibilità", "Blanco Carrara": "Bianco Carrara", "Blanco con vetas grises": "Bianco con venature grigie", "Pulido / apomazado": "Lucidato / levigato", "Bloque, placa o a medida": "Blocco, lastra o su misura", "Por pedido": "Su ordinazione", "Granito gris": "Granito grigio", "Por confirmar": "Da confermare", "Gris moteado": "Grigio puntinato", "Flameado / pulido": "Fiammato / lucidato", "Placa o a medida": "Lastra o su misura", "Mármol negro": "Marmo nero", "Negro con vetas blancas": "Nero con venature bianche", "Pulido": "Lucidato", "Placa": "Lastra", "Ficha de ejemplo: los materiales y datos reales se cargarán cuando estén confirmados con los proveedores.": "Scheda di esempio: i materiali e i dati reali saranno inseriti quando confermati con i fornitori.", "Orígenes posibles": "Origini possibili", "Egipto": "Egitto", "China": "Cina", "Según disponibilidad; no es stock confirmado.": "In base alla disponibilità; non è stock confermato.", "Arte funerario": "Arte funeraria", "Mármol y granito para lápidas, monumentos y capillas.": "Marmo e granito per lapidi, monumenti e cappelle.", "Arquitectura e interiores": "Architettura e interni", "Revestimientos, suelos, encimeras y piezas a medida.": "Rivestimenti, pavimenti, piani e pezzi su misura.", "Construcción": "Edilizia", "Bloques, placas y formatos para obra.": "Blocchi, lastre e formati per il cantiere.", "Solicitud": "Richiesta", "Nos indicas país, material, cantidad o formato y el tipo de proyecto.": "Ci indichi paese, materiale, quantità o formato e il tipo di progetto.", "Abastecimiento": "Approvvigionamento", "Buscamos el material en Carrara o en otros países productores.": "Cerchiamo il materiale a Carrara o in altri paesi produttori.", "Selección": "Selezione", "Revisamos el material y confirmamos formato, acabado y condiciones.": "Controlliamo il materiale e confermiamo formato, finitura e condizioni.", "Embalaje y exportación": "Imballaggio ed esportazione", "Coordinamos embalaje, contenedor y envío hacia Sudamérica.": "Coordiniamo imballaggio, container e spedizione verso il Sudamerica.", "MARMISUD se dedica al abastecimiento y la comercialización internacional de mármol, granito y otras piedras naturales. Desde Carrara y otros centros productores, buscamos materiales según las necesidades de cada cliente y coordinamos su exportación hacia los mercados sudamericanos.": "MARMISUD si occupa dell'approvvigionamento e della commercializzazione internazionale di marmo, granito e altre pietre naturali. Da Carrara e da altri centri produttivi cerchiamo i materiali in base alle esigenze di ogni cliente e ne coordiniamo l'esportazione verso i mercati sudamericani.", "El proyecto nace de la experiencia de su fundador con el mármol de Carrara y con envíos en contenedor a Perú. No somos una cantera ni un fabricante: somos el enlace entre los productores y quien necesita la piedra.": "Il progetto nasce dall'esperienza del suo fondatore con il marmo di Carrara e con le spedizioni in container verso il Perù. Non siamo una cava né un produttore: siamo il collegamento tra i produttori e chi ha bisogno della pietra.", "El origen, el formato, la disponibilidad y las condiciones se especifican en cada propuesta.": "Origine, formato, disponibilità e condizioni sono indicati in ogni proposta.", "Galería": "Galleria", "Imágenes ilustrativas. Se sustituirán por fotos propias de bloques, placas, embalaje y contenedores.": "Immagini illustrative. Saranno sostituite da foto reali di blocchi, lastre, imballaggi e container.", "Canteras de mármol en los Alpes Apuanos": "Cave di marmo nelle Alpi Apuane", "Carga de placas en contenedor": "Carico di lastre nel container", "Detalle de vetas de mármol blanco": "Dettaglio delle venature del marmo bianco", "Bloques listos para transporte": "Blocchi pronti per il trasporto", "Placas embaladas en cajas de madera": "Lastre imballate in casse di legno", "Solicita tu cotización": "Richiedi il tuo preventivo", "Cuéntanos tu proyecto y te enviaremos una propuesta con origen, formato, disponibilidad y condiciones.": "Raccontaci il tuo progetto e ti invieremo una proposta con origine, formato, disponibilità e condizioni.", "País *": "Paese *", "Selecciona tu país": "Seleziona il tuo paese", "Perú": "Perù", "Brasil": "Brasile", "Chile": "Cile", "Surinam": "Suriname", "Otro": "Altro", "Tipo de material *": "Tipo di materiale *", "Selecciona un material": "Seleziona un materiale", "Otra piedra natural": "Altra pietra naturale", "Aún no lo sé": "Non lo so ancora", "Cantidad o formato *": "Quantità o formato *", "Correo electrónico *": "Email *", "Describe brevemente tu proyecto": "Descrivi brevemente il tuo progetto", "Enviar solicitud": "Invia richiesta", "Correo electrónico": "Email", "Países atendidos": "Paesi serviti", "Perú y Ecuador son los mercados iniciales; atendemos solicitudes de toda Sudamérica.": "Perù ed Ecuador sono i mercati iniziali; rispondiamo a richieste da tutto il Sudamerica.", "© 2026 MARMISUD · Mármoles y granitos del mundo": "© 2026 MARMISUD · Marmi e graniti dal mondo", "P. IVA por confirmar · Política de privacidad · Política de cookies": "P. IVA da confermare · Privacy policy · Cookie policy", "MARMISUD, inicio": "MARMISUD, home", "Principal": "Principale", "Anterior": "Precedente", "Siguiente": "Successiva", "Ej. 50 m² o 10 bloques": "Es. 50 m² o 10 blocchi", "Escribir por WhatsApp": "Scrivi su WhatsApp", "Placas de mármol blanco, negro y granito apoyadas en fila sobre un suelo claro": "Lastre di marmo bianco, nero e granito appoggiate in fila su un pavimento chiaro", "Muestras de mármol blanco, granito gris y mármol negro": "Campioni di marmo bianco, granito grigio e marmo nero", "Cruz y monumento de mármol blanco en un cementerio": "Croce e monumento in marmo bianco in un cimitero", "Fachada de edificio revestida en mármol blanco": "Facciata di un edificio rivestita in marmo bianco", "Bloques de mármol blanco en un patio de piedra": "Blocchi di marmo bianco in un deposito di pietra", "Bloque de mármol recién extraído en la cantera": "Blocco di marmo appena estratto in cava", "Corte de un bloque de mármol": "Taglio di un blocco di marmo", "Placas de mármol embaladas en cajas de madera": "Lastre di marmo imballate in casse di legno", "Canteras de mármol blanco en las montañas de Carrara": "Cave di marmo bianco sulle montagne di Carrara", "Completa los campos con asterisco y un correo válido.": "Compila i campi con l'asterisco e inserisci un'email valida.", "Borrador: el formulario no está conectado en esta vista, la solicitud no se ha enviado.": "Bozza: il modulo non è collegato in questa versione, la richiesta non è stata inviata.", "Borrador: en esta vista no se pueden guardar solicitudes. En el sitio final el formulario enviará los datos.": "Bozza: in questa versione le richieste non vengono salvate. Nel sito finale il modulo invierà i dati.", "Solicitud enviada. Te responderemos con una propuesta.": "Richiesta inviata. Ti risponderemo con una proposta."};
 let LANG='es';const ORIG=new WeakMap(),ATT=['placeholder','alt','aria-label','title'];
 const trS=t=>{if(LANG!=='it')return t;if(IT[t])return IT[t];const m=t.match(/^Bandera de (.+)$/);return m?'Bandiera: '+(IT[m[1]]||m[1]):t};
 function applyLang(root=document.body){
@@ -406,7 +420,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dat
 new MutationObserver(ms=>{if(LANG!=='it')return;for(const m of ms)m.addedNodes.forEach(x=>{if(x.nodeType===3)applyLang(x.parentElement||document.body);else if(x.nodeType===1)applyLang(x)})}).observe(document.body,{childList:true,subtree:true});
 let start=new URLSearchParams(location.search).get('lang');
 if(start==='it')setLang('it');
-{const wq=document.getElementById('waQuote');const upd=()=>{wq.href='https://wa.me/393317304689?text='+encodeURIComponent(LANG==='it'?'Ciao MARMISUD, vorrei richiedere un preventivo.':'Hola MARMISUD, quisiera solicitar una cotización.')};document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',upd));upd();}
+{const wq=document.getElementById('waQuote');const upd=()=>{wq.href=document.querySelector('.walink').href+'?text='+encodeURIComponent(LANG==='it'?'Ciao MARMISUD, vorrei richiedere un preventivo.':'Hola MARMISUD, quisiera solicitar una cotización.')};document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',upd));upd();}
 {const v=document.getElementById('hVid');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}}
 {const hd=document.querySelector('header'),bg=document.getElementById('burger');
 const menu=o=>{hd.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
@@ -422,73 +436,107 @@ document.addEventListener('click',e=>{if(!lf.contains(e.target))open(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});}
 
 /* ---------- CMS ---------- */
-let db=null,user=null,assets=null,site={},canEdit=false,uid=null;let dbState='pending';
-const show=()=>{const a=location.hash==='#admin';document.body.classList.toggle('admin',a);if(a){scrollTo(0,0);gate()}};
-addEventListener('hashchange',show);show();
-const applySite=d=>{site=d;
-  if(d.heroTitle)$('hTitle').textContent=d.heroTitle;
-  if(d.heroText)$('hText').textContent=d.heroText;
-  if(d.about1)$('ab1').textContent=d.about1;
-  if(d.about2)$('ab2').textContent=d.about2;
-  if(d.heroImage)$('hImg').src='/_blob/'+encodeURIComponent(d.heroImage);
-  if(d.whatsapp){const n=String(d.whatsapp).replace(/\D/g,'');document.querySelectorAll('.walink').forEach(a=>a.href='https://wa.me/'+n)}
-  if(d.email&&/^[^\s@<>"']+@[^\s@<>"']+$/.test(d.email)){$('mailTxt').textContent=d.email;$('mailLink').href='mailto:'+d.email}
-  const f=$('p-tx');if(document.activeElement?.form!==f)['heroTitle','heroText','about1','about2','whatsapp','email'].forEach(k=>{f.elements[k].value=d[k]||''});};
-let mats=[],gals=[];
-(async()=>{
-  try{db=await claude.use('db')}catch(x){db=null}
-  dbState=db?'ok':'none';if(!db){if(location.hash==='#admin')gate();return}
-  user=await claude.use('user');
-  db.doc('cms/site').onSnapshot(s=>{if(s.exists)applySite(s.data())},()=>{});
-  db.collection('cms/site/materials').orderBy('order').onSnapshot(s=>{mats=s.docs.map(d=>({id:d.id,...d.data()}));if(mats.length)fichas(mats.map(m=>[m.name,m.origin,m.color,m.finish,m.sizes,m.avail]));renderMats()},()=>{});
-  db.collection('cms/site/gallery').orderBy('order').onSnapshot(s=>{gals=s.docs.map(d=>({id:d.id,...d.data()}));if(gals.length)galRender(gals);renderGal()},()=>{});
-  if(location.hash==='#admin')gate();
-})();
-async function gate(){
-  if(dbState==='pending'){$('aGateMsg').textContent='Comprobando acceso…';return}
-  if(!db){$('aGateMsg').textContent='El área reservada solo funciona con la sesión iniciada en claude.ai.';return}
-  canEdit=!!(await user?.canEdit());
-  if(!canEdit){$('aGateMsg').textContent='Acceso reservado a los editores del sitio. Pide al propietario que te invite como Editor.';$('aApp').hidden=true;$('aGate').hidden=false;return}
-  $('aGate').hidden=true;$('aApp').hidden=false;
-  assets=await claude.use('assets');
-  if(!soSub)subQuotes();
+const MF=[['name','Material'],['origin','Origen'],['color','Color'],['finish','Acabado'],['sizes','Medidas'],['avail','Disponibilidad']];
+const fields={heroTitle:'hTitle',heroText:'hText',about1:'ab1',about2:'ab2'};
+const key='marmisud:cms:1',form=$('p-tx');
+let site={whatsapp:'393317304689',email:'info@marmisud.it'};
+for(const [k,id] of Object.entries(fields))site[k]=ORIG.get($(id).firstChild)||$(id).textContent;
+let mats=rows.map((r,i)=>({id:i,...Object.fromEntries(MF.map(([k],j)=>[k,r[j]]))}));
+let gals=g.map(([s,caption],id)=>({id,src:'img/'+s+'.jpg',caption}));
+let unlocked=false;
+function gate(){
+  const active=location.hash==='#admin';
+  document.body.classList.toggle('admin',active);
+  $('aApp').hidden=!active||!unlocked;
+  $('aGate').hidden=!active||unlocked;
+  $('aGate').reset();
+  $('aGateMsg').textContent='';
+  if(active){scrollTo(0,0);if(!unlocked)$('cmsUser').focus()}
 }
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tx','ma','ga','so'].forEach(t=>$('p-'+t).hidden=t!==b.dataset.t)});
+$('aGate').onsubmit=async e=>{
+  e.preventDefault();
+  const credentials=$('cmsUser').value+':'+$('cmsPass').value;
+  $('cmsPass').value='';
+  if(!crypto.subtle){$('aGateMsg').textContent='Abre el sitio con HTTPS.';return}
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(credentials));
+  if(Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')!=='c831b29888c0db33f34695f04e54f7151a05d475db7f2e7a66d8f6ef43ac9e42'){
+    $('aGateMsg').textContent='Usuario o contraseña incorrectos.';$('cmsPass').focus();return
+  }
+  await ready;
+  if(location.hash==='#admin'){unlocked=true;gate()}
+};
+$('logoutCms').onclick=()=>{unlocked=false;gate()};
+addEventListener('hashchange',gate);
+function paint(){
+  for(const [k,id] of Object.entries(fields))$(id).textContent=site[k];
+  const v=$('hVid');
+  if(site.heroImage){v.pause();v.removeAttribute('src');v.poster=site.heroImage;v.load()}
+  else if(!v.hasAttribute('src')){v.poster='img/hero-poster.jpg';v.src='img/hero.mp4'}
+  const url='https://wa.me/'+site.whatsapp;
+  document.querySelectorAll('.walink').forEach(a=>a.href=url);
+  $('waQuote').href=url+$('waQuote').search;
+  const mail=document.querySelector('.wa-mail a');mail.textContent=site.email;mail.href='mailto:'+site.email;
+  fichas(mats.map(m=>MF.map(([k])=>m[k])));
+  galRender(gals);
+  renderMats();renderGal();
+}
+const ready=(async()=>{
+  let data;
+  try{data=JSON.parse(localStorage.getItem(key))}catch{}
+  if(!data)try{
+    const response=await fetch('./cms.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)});
+    if(response.ok)data=await response.json()
+  }catch{}
+  if(data?.site&&Array.isArray(data.mats)&&Array.isArray(data.gals)){
+    site=data.site;mats=data.mats;gals=data.gals;
+  }
+  for(const k of [...Object.keys(fields),'email','whatsapp'])form.elements[k].value=site[k];
+  paint()
+})();
+function save(changes){
+  if(!unlocked)throw Error('Inicia sesión');
+  const next={site,mats,gals,...changes};
+  try{localStorage.setItem(key,JSON.stringify(next))}catch{throw Error('No hay espacio en el navegador. Reduce el tamaño de las imágenes.')}
+  ({site,mats,gals}=next);paint();
+}
+$('downloadCms').onclick=()=>{
+  const href=URL.createObjectURL(new Blob([JSON.stringify({site,mats,gals})],{type:'application/json'}));
+  el('a',{href,download:'cms.json'}).click();setTimeout(()=>URL.revokeObjectURL(href),30000)
+};
+$('resetCms').onclick=()=>{if(confirm('¿Eliminar los cambios locales y volver al sitio publicado?')){localStorage.removeItem(key);location.reload()}};
+async function photo(file){
+  const bitmap=await createImageBitmap(file);
+  const ratio=Math.min(1,1700/Math.max(bitmap.width,bitmap.height));
+  const canvas=el('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));
+  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+  return canvas.toDataURL('image/jpeg',.84)
+}
+$('restoreVideo').onclick=()=>{try{save({site:{...site,heroImage:null}});flash('txMsg','Vídeo restaurado.')}catch(x){flash('txMsg',x.message)}};
+gate();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['tx','ma','ga'].forEach(t=>$('p-'+t).hidden=t!==b.dataset.t)});
 const flash=(id,t)=>{$(id).textContent=t};
 $('p-tx').onsubmit=async e=>{e.preventDefault();const f=e.target,d={...site};
   ['heroTitle','heroText','about1','about2','whatsapp','email'].forEach(k=>d[k]=f.elements[k].value.trim());
-  try{flash('txMsg','Guardando…');await db.doc('cms/site').set(d);flash('txMsg','Textos guardados y publicados.')}catch(x){flash('txMsg','No se pudo guardar: '+(x.message||x.code))}};
+  try{flash('txMsg','Guardando…');save({site:d});flash('txMsg','Borrador guardado.')}catch(x){flash('txMsg','No se pudo guardar: '+(x.message||x.code))}};
 $('heroFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;
-  if(!assets){flash('txMsg','La subida de imágenes no está disponible.');return}
-  try{flash('txMsg','Subiendo imagen…');const a=await assets.upload(file);await db.doc('cms/site').set({...site,heroImage:a.id});flash('txMsg','Imagen de portada actualizada.')}catch(x){flash('txMsg','No se pudo subir: '+(x.message||x.code))}e.target.value=''};
-const MF=[['name','Material'],['origin','Origen'],['color','Color'],['finish','Acabado'],['sizes','Medidas'],['avail','Disponibilidad']];
-function renderMats(){const L=$('maList');if(!L||L.contains(document.activeElement))return;
+  
+  try{flash('txMsg','Subiendo imagen…');const a={id:await photo(file)};save({site:{...site,heroImage:a.id}});flash('txMsg','Imagen de portada actualizada.')}catch(x){flash('txMsg','No se pudo subir: '+(x.message||x.code))}e.target.value=''};
+function renderMats(){const L=$('maList');if(!L)return;
   L.replaceChildren(...mats.map(m=>{const ins={};const c=el('div',{class:'card'},[el('div',{class:'row2'},MF.map(([k,t])=>{const i=el('input',{'aria-label':t,placeholder:t});i.value=m[k]||'';ins[k]=i;return el('label',{},[t,i])}))]);
     const sv=el('button',{class:'btn2',type:'button',text:'Guardar'}),dl=el('button',{class:'btn2 del',type:'button',text:'Eliminar'});
-    sv.onclick=async()=>{const d={order:m.order||Date.now()};MF.forEach(([k])=>d[k]=ins[k].value.trim());try{await db.doc('cms/site/materials/'+m.id).set(d);flash('maMsg','Material guardado.')}catch(x){flash('maMsg','Error: '+(x.message||x.code))}};
-    dl.onclick=async()=>{if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='¿Eliminar? Pulsa otra vez';return}try{await db.doc('cms/site/materials/'+m.id).delete();flash('maMsg','Material eliminado.')}catch(x){flash('maMsg','Error: '+(x.message||x.code))}};
+    sv.onclick=async()=>{const d={order:m.order||Date.now()};MF.forEach(([k])=>d[k]=ins[k].value.trim());try{save({mats:mats.map(v=>v===m?{...m,...d}:v)});flash('maMsg','Material guardado.')}catch(x){flash('maMsg','Error: '+(x.message||x.code))}};
+    dl.onclick=async()=>{if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='¿Eliminar? Pulsa otra vez';return}try{save({mats:mats.filter(v=>v!==m)});flash('maMsg','Material eliminado.')}catch(x){flash('maMsg','Error: '+(x.message||x.code))}};
     c.append(el('div',{class:'acts'},[sv,dl]));return c}))}
-$('maAdd').onclick=async()=>{try{await db.collection('cms/site/materials').add({name:'Nuevo material',origin:'',color:'',finish:'',sizes:'',avail:'Por pedido',order:Date.now()});flash('maMsg','Material añadido: complétalo y guarda.')}catch(x){flash('maMsg','Error: '+(x.message||x.code))}};
-function renderGal(){const L=$('gaList');if(!L||L.contains(document.activeElement))return;
+$('maAdd').onclick=async()=>{try{save({mats:[...mats,{name:'Nuevo material',origin:'',color:'',finish:'',sizes:'',avail:'Por pedido',order:Date.now()}]});flash('maMsg','Material añadido: complétalo y guarda.')}catch(x){flash('maMsg','Error: '+(x.message||x.code))}};
+function renderGal(){const L=$('gaList');if(!L)return;
   L.replaceChildren(...gals.map(g=>{const i=el('input',{'aria-label':'Pie de foto'});i.value=g.caption||'';
     const sv=el('button',{class:'btn2',type:'button',text:'Guardar'}),dl=el('button',{class:'btn2 del',type:'button',text:'Quitar'});
-    sv.onclick=async()=>{try{await db.doc('cms/site/gallery/'+g.id).update({caption:i.value.trim()});flash('gaMsg','Pie de foto guardado.')}catch(x){flash('gaMsg','Error: '+(x.message||x.code))}};
-    dl.onclick=async()=>{if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='¿Quitar? Pulsa otra vez';return}try{await db.doc('cms/site/gallery/'+g.id).delete();flash('gaMsg','Foto quitada de la galería.')}catch(x){flash('gaMsg','Error: '+(x.message||x.code))}};
+    sv.onclick=async()=>{try{save({gals:gals.map(v=>v===g?{...g,caption:i.value.trim()}:v)});flash('gaMsg','Pie de foto guardado.')}catch(x){flash('gaMsg','Error: '+(x.message||x.code))}};
+    dl.onclick=async()=>{if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='¿Quitar? Pulsa otra vez';return}try{save({gals:gals.filter(v=>v!==g)});flash('gaMsg','Foto quitada de la galería.')}catch(x){flash('gaMsg','Error: '+(x.message||x.code))}};
     return el('div',{class:'card gitem'},[el('img',{src:imgUrl(g),alt:''}),el('div',{class:'pane'},[el('label',{},['Pie de foto',i]),el('div',{class:'acts'},[sv,dl])])])}))}
 $('gaFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;
-  if(!assets){flash('gaMsg','La subida de imágenes no está disponible.');return}
-  try{flash('gaMsg','Subiendo…');const a=await assets.upload(file);await db.collection('cms/site/gallery').add({assetId:a.id,caption:file.name.replace(/\.[^.]+$/,''),order:Date.now()});flash('gaMsg','Foto añadida a la galería.')}catch(x){flash('gaMsg','No se pudo subir: '+(x.message||x.code))}e.target.value=''};
-let soSub=null;
-function subQuotes(){soSub=db.collection('quotes').onSnapshot(s=>{
-  const all=s.docs.flatMap(d=>(d.data().items||[])).sort((a,b)=>(b.at||'').localeCompare(a.at||''));
-  $('soNote').textContent=all.length?all.length+' solicitudes recibidas.':'Todavía no hay solicitudes.';
-  $('soList').replaceChildren(...all.map(q=>el('tr',{},[q.at?new Date(q.at).toLocaleString('es'):'',q.pais,q.material,q.cantidad,q.email,q.msg].map((v,i)=>el('td',{'data-l':['Fecha','País','Material','Cantidad','Correo','Proyecto'][i],text:v||''})))))},()=>{})}
-async function saveQuote(){
-  const q={at:new Date().toISOString(),pais:pais.value,material:$('qMat').value,cantidad:$('qQty').value.trim(),email:$('qMail').value.trim(),msg:$('qMsg').value.trim()};
-  if(!db||!user){ok.textContent='Borrador: el formulario no está conectado en esta vista, la solicitud no se ha enviado.';return}
-  try{uid=uid||await user.id();if(!uid)throw 0;const r=db.doc('quotes/'+uid);const s=await r.get();const items=s.exists?[...(s.data().items||[])]:[];items.push(q);await r.set({items:items.slice(-50)});ok.textContent='Solicitud enviada. Te responderemos con una propuesta.';f.reset()}
-  catch(x){ok.textContent='Borrador: en esta vista no se pueden guardar solicitudes. En el sitio final el formulario enviará los datos.'}}
-
+  
+  try{flash('gaMsg','Subiendo…');const a={id:await photo(file)};save({gals:[...gals,{assetId:a.id,caption:file.name.replace(/\.[^.]+$/,''),order:Date.now()}]});flash('gaMsg','Foto añadida a la galería.')}catch(x){flash('gaMsg','No se pudo subir: '+(x.message||x.code))}e.target.value=''};
 }
 </script>
 <style>
