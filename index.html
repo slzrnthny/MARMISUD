@@ -38,6 +38,13 @@ header .w{display:flex;align-items:center;gap:24px;height:72px}
 .logo span{display:block;font-size:12px;color:var(--stone);margin-top:3px}
 nav{display:flex;gap:22px;font-size:15px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
 @media(max-width:940px){nav{display:none}}
+.burger{display:none;width:44px;height:44px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;place-items:center;flex:none}
+.burger svg{width:24px;height:24px}
+.burger .x{display:none}header.open .burger .x{display:block}header.open .burger .l{display:none}
+@media(max-width:940px){.burger{display:grid}
+header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 20px rgba(0,0,0,.08);padding:4px clamp(16px,4vw,40px) 12px;font-size:17px}
+header.open nav a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);text-decoration:none}
+header.open nav a:last-child{border-bottom:0}}
 @media(max-width:480px){.logo span{display:none}header .btn{padding:0 14px;font-size:14px}}
 
 .lang{display:flex;gap:2px}
@@ -60,12 +67,13 @@ nav{display:flex;gap:22px;font-size:15px}nav a{text-decoration:none}nav a:hover{
     <svg class="mk" viewBox="140 118 500 410" aria-hidden="true"><polygon points="303.06 229.1 146.01 122.8 143.84 523.33 303.06 523.94 303.06 229.1"/><polygon points="475.94 229.1 475.94 523.94 635.16 523.33 632.99 122.8 475.94 229.1"/><polygon points="461.07 351.96 461.07 297.22 461.07 239.16 389.5 287.61 317.93 239.16 317.93 297.22 317.93 351.96 317.93 523.94 461.07 523.94 461.07 351.96"/></svg>
     <div><svg class="wm" viewBox="57 572 666 74" role="img" aria-label="MARMISUD"><path d="M101.67,602.85l-36.59-25.47c-1.61-1.27-3.23-2.23-5.28-1.9l.05,67.75,15.9-.1.18-40.08,25.63,20.5,26.54-20.85.13,40.53,15.47-.1-.37-68.48L101.67,602.85Z"/><path d="M405.99,584.31l-26.11,18.56-33.51-24.06c-2.14-1.53-4.02-3.19-6.98-3.5l-.13,67.87,15.71.02.05-39.99,24.84,20.33,25.22-20.48.07,40.18,15.73-.12-.09-68.15C414.86,577.44,410.69,580.97,405.99,584.31Z"/><path d="M608.6,616.22c-.11,8.9-7.18,14.22-15.6,13.98-8.19-.23-14.58-5.41-14.64-13.94l-.3-40.71h-16.03s.23,40.18.23,40.18c.05,8.59,3.74,17.63,11.14,22.53,11.31,7.5,26.75,7.88,38.54,1.23,8.24-4.64,12.55-13.97,12.62-23.14l.33-40.81-15.8.08L608.6,616.22Z"/><path d="M519.7,603.33l-12.81-3.11c-2.92-.71-4.85-2.87-4.78-5.64.25-8.9,19.05-9.89,29.33-.38l7.72-11.34c-12.38-9.03-29.57-11-43.09-3.93-7.18,3.75-10.36,10.91-9.85,18.39.48,7.06,5.64,13.26,13.17,15.13l19.49,4.82c3.48.86,5.82,3.42,5.87,6.67.16,9.83-20.37,9.8-32.24-1.26l-8.7,11.4c16.19,14.06,51.1,13.92,56.6-4.68,2-6.77.79-13.65-3.9-18.3C531.95,606.58,525.81,604.81,519.7,603.33Z"/><rect x="446.31" y="575.5" width="15.96" height="67.84"/><path d="M704.31,581.69c-6.81-4.06-14.55-6.15-22.7-6.16l-31.51-.03-.05,67.74,31.51.08c20.31.05,37.37-11.96,37.64-33.63C719.35,597.64,714.06,587.75,704.31,581.69ZM688.38,628.68c-7.69,1.83-15.1.82-22.29.82l-.13-40.63,16.46-.11c10.26-.08,18.98,7.22,20.4,16.67C704.37,615.63,699.43,626.06,688.38,628.68Z"/><path d="M312.33,609.36c5.49-7.6,5.22-17.91-.35-25.39-4.96-5.23-11.61-8.21-18.94-8.24l-33.07-.14-.06,67.59,16.04.09.19-24.34,9.94.17,15.45,24.16,18.19-.19-17.57-26.51C306.05,614.4,309.81,612.85,312.33,609.36ZM292.7,605.42l-16.51.56-.09-17.79,15.34-.03c4.87,0,8.23,3.14,8.76,7.4C300.75,599.96,298.24,605.23,292.7,605.42Z"/><path d="M194.12,575.5l-31.46,67.54h17.13s5.49-13.24,5.49-13.24l33-.16,5.66,13.47,17.22-.05-31.06-67.44L194.12,575.5ZM191.04,616.61l10.83-24.35,10.67,24.45L191.04,616.61Z"/></svg></div>
   </a>
-  <nav aria-label="Principal"><a href="#materiales">Materiales</a><a href="#sectores">Sectores</a><a href="#como">Cómo trabajamos</a><a href="#nosotros">Sobre nosotros</a><a href="#contacto">Contacto</a></nav>
+  <nav aria-label="Principal" id="mainnav"><a href="#materiales">Materiales</a><a href="#sectores">Sectores</a><a href="#como">Cómo trabajamos</a><a href="#nosotros">Sobre nosotros</a><a href="#contacto">Contacto</a></nav>
   <div class="lang" role="group" aria-label="Idioma / Lingua">
     <button type="button" data-lang="es" aria-pressed="true" title="Español"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/></svg><span>ES</span></button>
     <button type="button" data-lang="it" aria-pressed="false" title="Italiano"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg><span>IT</span></button>
   </div>
   <a class="btn" href="#cotizacion">Solicitar cotización</a>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="l" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5 5 19"/></svg></button>
 </div></header>
 
 <style>
@@ -378,6 +386,12 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dat
 new MutationObserver(ms=>{if(LANG!=='it')return;for(const m of ms)m.addedNodes.forEach(x=>{if(x.nodeType===3)applyLang(x.parentElement||document.body);else if(x.nodeType===1)applyLang(x)})}).observe(document.body,{childList:true,subtree:true});
 let start=new URLSearchParams(location.search).get('lang');if(!start){try{start=localStorage.getItem('marmisud-lang')}catch(e){}}
 if(start==='it')setLang('it');
+{const hd=document.querySelector('header'),bg=document.getElementById('burger');
+const menu=o=>{hd.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+bg.addEventListener('click',e=>{e.stopPropagation();menu(!hd.classList.contains('open'))});
+document.querySelectorAll('#mainnav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+document.addEventListener('click',e=>{if(!hd.contains(e.target))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});}
 {const lf=document.getElementById('langfab'),tg=lf.querySelector('.lf-toggle'),mn=lf.querySelector('.lf-menu');
 const open=o=>{mn.hidden=!o;tg.setAttribute('aria-expanded',o)};
 tg.addEventListener('click',e=>{e.stopPropagation();open(mn.hidden)});
