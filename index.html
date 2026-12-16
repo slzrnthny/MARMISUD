@@ -47,6 +47,13 @@ nav{display:flex;gap:22px;font-size:15px}nav a{text-decoration:none}nav a:hover{
 .lang svg{width:18px;height:12px;flex:none;box-shadow:0 0 0 1px var(--line)}
 @media(max-width:560px){.lang span{display:none}}
 @media(max-width:430px){header .btn{display:none}}
+.langfab{display:none}
+.lf-toggle,.langfab .lf-menu button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0;background:var(--bg);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;opacity:1}
+.langfab svg{width:24px;height:16px;box-shadow:0 0 0 1px var(--line)}
+.lf-toggle .f-it{display:none}html[lang=it] .lf-toggle .f-es{display:none}html[lang=it] .lf-toggle .f-it{display:block}
+.langfab .lf-menu{position:absolute;right:0;bottom:58px;display:flex;flex-direction:column;gap:10px}
+.langfab .lf-menu button[aria-pressed=true]{border:2px solid var(--ink)}
+@media(max-width:700px){header .lang{display:none}.langfab{display:block;position:fixed;right:23px;bottom:88px;z-index:9}}
 </style>
 <header><div class="w">
   <a class="logo" href="#inicio" aria-label="MARMISUD, inicio">
@@ -248,6 +255,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between
   <ul class="flags" id="flags"></ul>
   <p class="note" style="margin-top:14px">Perú y Ecuador son los mercados iniciales; atendemos solicitudes de toda Sudamérica.</p>
 </div></section>
+<div class="langfab" id="langfab"><button type="button" class="lf-toggle" aria-expanded="false" aria-controls="lfMenu" aria-label="Idioma / Lingua"><span class="f-es"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/></svg></span><span class="f-it"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></span></button><div class="lang lf-menu" id="lfMenu" hidden><button type="button" data-lang="es" aria-pressed="true" aria-label="Español"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#aa151b"/><rect y=".5" width="3" height="1" fill="#f1bf00"/></svg></button><button type="button" data-lang="it" aria-pressed="false" aria-label="Italiano"><svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg></button></div></div>
 <a class="fab walink" href="https://wa.me/393317304689" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 1.5a10.4 10.4 0 0 0-9 15.6L1.5 22.5l5.6-1.5A10.4 10.4 0 1 0 12 1.5z"/><path fill="#fff" d="M8.3 6.6c.3-.6.6-.6.9-.6h.7c.2 0 .5.1.6.5l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.6 1.1 1.5 2 2.6 2.6.2.1.4.1.6-.1l.7-.8c.2-.2.4-.3.7-.2l2 .9c.3.2.5.3.5.6 0 .9-.4 1.8-1.4 2.2-.9.4-2.2.4-4.2-.6-2.3-1.2-4-3.4-4.5-5-.4-1.4-.2-2.4.1-3z"/></svg></a>
 <footer><div class="w">
   <span>© 2026 MARMISUD · Mármoles y granitos del mundo</span>
@@ -370,6 +378,12 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dat
 new MutationObserver(ms=>{if(LANG!=='it')return;for(const m of ms)m.addedNodes.forEach(x=>{if(x.nodeType===3)applyLang(x.parentElement||document.body);else if(x.nodeType===1)applyLang(x)})}).observe(document.body,{childList:true,subtree:true});
 let start=new URLSearchParams(location.search).get('lang');if(!start){try{start=localStorage.getItem('marmisud-lang')}catch(e){}}
 if(start==='it')setLang('it');
+{const lf=document.getElementById('langfab'),tg=lf.querySelector('.lf-toggle'),mn=lf.querySelector('.lf-menu');
+const open=o=>{mn.hidden=!o;tg.setAttribute('aria-expanded',o)};
+tg.addEventListener('click',e=>{e.stopPropagation();open(mn.hidden)});
+mn.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>open(false)));
+document.addEventListener('click',e=>{if(!lf.contains(e.target))open(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});}
 
 /* ---------- CMS ---------- */
 let db=null,user=null,assets=null,site={},canEdit=false,uid=null;let dbState='pending';
