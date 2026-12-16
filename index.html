@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Borrador de sitio web para una empresa de trading de mármol, granito y otras piedras naturales que abastece a Sudamérica desde Carrara y otros orígenes. Página única en blanco y negro con placas de mármol, materiales, sectores, proceso de trabajo, contactos con WhatsApp y banderas, formulario de cotización y un área reservada (CMS) para editar textos, materiales y galería. Maqueta de landing page corporativa.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22140%20118%20500%20410%22%3E%3Cpolygon%20points%3D%22303.06%20229.1%20146.01%20122.8%20143.84%20523.33%20303.06%20523.94%20303.06%20229.1%22/%3E%3Cpolygon%20points%3D%22475.94%20229.1%20475.94%20523.94%20635.16%20523.33%20632.99%20122.8%20475.94%20229.1%22/%3E%3Cpolygon%20points%3D%22461.07%20351.96%20461.07%20297.22%20461.07%20239.16%20389.5%20287.61%20317.93%20239.16%20317.93%20297.22%20317.93%20351.96%20317.93%20523.94%20461.07%20523.94%20461.07%20351.96%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Playfair+Display:wght@500..800&display=swap" rel="stylesheet">
 <style>
 /* Plan: marble white + pure black, stone greys as support; one family (Archivo) used expanded+heavy for titles like the logo, normal for text. Boldness spent on the hero slabs. */
 :root{color-scheme:light dark;--bg:light-dark(#f3f4f3,#000);--ink:light-dark(#000,#f3f4f3);--alt:light-dark(#e4e6e6,#141515);--stone:light-dark(#5d6266,#a7acaf);--line:light-dark(#c9cccd,#2c2f30);--inv:light-dark(#000,#f3f4f3);--invink:light-dark(#f3f4f3,#000)}
@@ -509,5 +509,32 @@ async function saveQuote(){
 
 }
 </script>
+<style>
+/* Estilo minimal: Playfair Display + Inter, más espacio en desktop */
+body{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-stretch:normal;font-weight:600;letter-spacing:0;line-height:1.12}
+h2{font-size:clamp(32px,3.4vw,50px)}
+h3{font-weight:600}
+.hero h1{font-size:clamp(42px,5.6vw,88px);font-weight:600;line-height:1.06}
+nav{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;gap:30px}
+header .w{height:80px}
+.btn,.btn2{text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;font-weight:500;min-height:48px;padding:0 26px}
+.lang button{font-family:Inter,system-ui,sans-serif;letter-spacing:.08em}
+.steps li::before{font-family:"Playfair Display",Georgia,serif;font-stretch:normal;font-weight:500;font-size:44px}
+.steps li,.kind,.facts .w>div{border-top-width:1px}
+.omap text{font-family:Inter,system-ui,sans-serif;font-weight:600}
+.ah,.av{font-family:Inter,system-ui,sans-serif;font-weight:600}
+#corte dt,.flags .main{font-weight:600}
+.kind h3,.facts h3,#sectores h3,.steps h3{font-size:21px}
+.note,.og-t small{letter-spacing:.01em}
+@media(min-width:1100px){
+  .w{max-width:1440px;padding-left:64px;padding-right:64px}
+  section{padding:clamp(100px,8vw,140px) 0}
+  #materiales .top{margin-bottom:56px}
+  #sectores .grid,.steps{gap:40px}
+}
+@media(max-width:940px){header.open nav{font-size:13px}}
+@media(min-width:701px){.hero p{background:none;box-shadow:none;padding:0}}
+</style>
 </body>
 </html>
